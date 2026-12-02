@@ -42,13 +42,13 @@ Follow these steps to set up the project locally on your machine.
 Make sure you have the following installed on your machine:
 
 - [Git](https://git-scm.com/)
-- [Node.js](https://nodejs.org/en)
+- [Node.js](https://nodejs.org/en) 20.19 or newer (Vite 8 needs it)
 - [npm](https://www.npmjs.com/) (Node Package Manager)
 
 **Cloning the Repository**
 
 ```bash
-https://github.com/gmells/3D_Apple_Website.git
+git clone https://github.com/gmells/3D_Apple_Website.git
 cd 3D_Apple_Website
 ```
 
@@ -70,3 +70,21 @@ Open [http://localhost:5173](http://localhost:5173) in your browser to view the 
 
 
 
+
+**Other commands**
+
+```bash
+npm run build      # production build into dist/
+npm run preview_2  # serve the build with Vite on port 10000
+npm run preview    # serve the build with `serve` on port 10000 (used for hosting)
+npm run lint       # ESLint, zero warnings allowed
+```
+
+**Error monitoring (optional)**
+
+Sentry is off unless you configure it. Copy `.env.example` to `.env.local` (git ignores it):
+
+- `VITE_SENTRY_DSN` turns on Sentry in the browser;
+- `SENTRY_AUTH_TOKEN`, `SENTRY_ORG` and `SENTRY_PROJECT` together upload source maps during `npm run build`.
+
+Never commit the auth token.
