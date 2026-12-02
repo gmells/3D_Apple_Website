@@ -107,15 +107,18 @@ const VideoCarousel = () => {
         );
       };
 
+      // update the progress bar on every tick while the video plays
       if (isPlaying) {
-        // ticker to update the progress bar
         gsap.ticker.add(animUpdate);
-      } else {
-        // remove the ticker when the video is paused (progress bar is stopped)
-        gsap.ticker.remove(animUpdate);
       }
+
+      // remove this run's ticker and animation before the next run (pause, next video)
+      return () => {
+        gsap.ticker.remove(animUpdate);
+        anim.kill();
+      };
     }
-  }, [videoId, startPlay]);
+  }, [videoId, startPlay, isPlaying]);
 
   useEffect(() => {
     if (loadedData.length > 3) {

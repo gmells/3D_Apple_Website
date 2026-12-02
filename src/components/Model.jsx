@@ -45,6 +45,8 @@ const Model = () => {
         duration: 2,
       });
     }
+    // Runs only when the size toggle changes; the rotation values are read at that moment.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [size]);
 
   useGSAP(() => {
